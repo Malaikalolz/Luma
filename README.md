@@ -36,9 +36,9 @@
 
 ## 💡 What is Luma?
 
-Spreadsheets are powerful, but building complex "what-if" scenarios from scratch is tedious, prone to broken formulas, and often obscures the core intuition. On the flip side, consumer calculators are often oversimplified black boxes.
+Spreadsheets are powerful, but building a complex 'what if' scenario from the ground up is time-consuming, error-prone, and often hides the underlying intuition. The alternative is the consumer calculator, which is of course a very simplistic black box.
 
-**Luma** sits in the sweet spot: a fast, transparent, single-screen modeling sandbox that lets you stress-test critical financial decisions in real time. Instead of digging through cell ranges, Luma surfaces key drivers with reactive sliders, instant sensitivity charts, and automated "sanity checks" to help you spot blind spots before you commit.
+**Luma** is in a great spot. It's a fast, transparent, single-screen modeling sandbox that lets you stress-test your key financial decisions in real time. Instead of digging through cells, you can see the key drivers pop up with reactive sliders, instant sensitivity charts, and automated sanity checks to help you spot blind spots before you commit.
 
 ---
 
@@ -71,7 +71,7 @@ Luma ships with 4 pre-built, production-grade micro-models:
 ## 🧠 Why is Luma Interesting? (The Philosophy)
 
 * **Intuition Over Spreadsheet Sprawl:** Financial modeling isn't about entering 500 hardcoded cells; it's about seeing how variables interact. Luma makes the input-to-consequence relationship visual and immediate.
-* **The "Luma Note" Guardrails:** Every template includes live, contextual sanity checks. If you model a 15% annual rental appreciation or a 0% churn SaaS business, Luma gently flags the historical outlier or missing variable (like maintenance fees or working capital).
+* **The "Luma Note" Guardrails:** Every template includes live, contextual sanity checks. If you model a 15% annual rental appreciation or a 0% churn SaaS business, Luma gently flags historical outliers or missing variables (like maintenance fees or working capital).
 * **Instant Sensitivity Presets:** Toggle between **Base**, **Bull**, and **Bear** conditions with a single click, or drag sliders to see live sensitivity boundaries on the fly.
 * **Zero-Server Shareability:** Every slider change serializes directly into the URL query parameters. Send a scenario to a co-founder or peer, and they open the exact model state instantly.
 
