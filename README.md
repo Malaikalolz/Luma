@@ -3,9 +3,6 @@
 <p align="center"> Interactive "What-If" Mini-Models & Sanity-Check Studio for students, founders, and everyday investors. </p>
 
 <div align="center">
-<a href="https://hisol.netlify.app"> 
-<img src="https://img.shields.io/badge/%F0%9F%8C%90-Website-rgb%28175%2C%2051%2C%20140%29" alt="Website"> 
-</a> 
 <a href="https://github.com/Malaikalolz/Luma/graphs/commit-activity"> 
 <img src="https://img.shields.io/github/last-commit/Malaikalolz/Luma?color=rgb%28175%2C%2051%2C%20140%29" alt="Last Commit"> 
 </a> 
