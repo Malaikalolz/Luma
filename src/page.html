@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Luma studio</title>
+<meta name="claude:search" content="Luma is a what-if financial mini-model studio for rent versus buy, SaaS runway, ETF investing and debt payoff. Move sliders to see charts, key figures and a sensitivity view on a dark slate and magenta screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Outfit:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151a23;--panel:#1d2430;--line:#323c4d;--ink:#edf0f6;--dim:#9ba7ba;--pink:#ff2b7d;--blush:#ffb0c0;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.45 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg) linear-gradient(#ffffff09 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--pink);background:var(--bg)}
+header img{width:38px}h1{font:700 24px Outfit,sans-serif;color:var(--pink);margin:0 12px 0 0}
+select,button,input[type=number]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0610;font-weight:700}button:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--blush);outline-offset:2px}.sp{margin-left:auto}
+main{display:grid;grid-template-columns:270px minmax(0,1fr) 260px;gap:14px;padding:14px}
+section,aside{min-width:0}.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:14px}
+h2{font-size:14px;margin:4px 0 8px}.dim,.kpi span{color:var(--dim)}
+.f{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:12px;align-items:center}.n input{width:92px;padding:2px 6px;text-align:right}input[aria-invalid=true]{border-color:#b7791f!important}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pink)}
+#err{border:1px solid #b7791f;color:#b7791f;border-radius:8px;padding:10px;margin-bottom:14px}.stale #view{opacity:.3}
+#chart{position:relative}svg{display:block;touch-action:pan-y}svg text{fill:var(--dim);font-size:11px}svg .mk{fill:#fff;font-weight:700}.gl{stroke:var(--line)}
+.wrap{position:relative}#tip{position:absolute;top:36px;width:240px;background:#0f131b;border:1px solid var(--pink);border-radius:6px;padding:8px;pointer-events:none}
+#legend{display:flex;flex-wrap:wrap;gap:14px}#legend i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
+.row{display:grid;grid-template-columns:170px 1fr 70px;gap:8px;align-items:center;margin:5px 0}.row em{font-style:normal;text-align:right}
+.track{position:relative;height:14px;border-left:0;background:linear-gradient(var(--dim),var(--dim)) 50%/1px 100% no-repeat}.track i{position:absolute;height:7px}.lo{top:0;background:#2b7fc4}.hi{bottom:0;background:var(--pink)}
+.kpi{border-left:3px solid var(--pink);background:var(--panel);padding:8px 12px;margin-bottom:8px;display:grid}.kpi strong{font-size:24px}.good{color:#6fe3a5}.badv{color:#b7791f}
+.note{border-color:var(--pink)}.note header{all:unset;display:flex;gap:10px;align-items:center}.note img{width:54px}
+@media(max-width:1000px){main{grid-template-columns:250px minmax(0,1fr)}#side{grid-column:1/-1}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:110px 1fr 60px}}
+
+/* minimal skin */
+body{background:var(--bg);min-height:100vh;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none' fill='none' stroke='%23ff2b7d'%3E%3Cpath opacity='.28' d='M0 330C260 330 380 200 620 220S940 150 1200 40'/%3E%3Cpath opacity='.12' d='M0 370C300 380 460 290 700 300S1000 240 1200 170'/%3E%3C/svg%3E") bottom/100% 55% no-repeat,radial-gradient(60% 55% at 85% 0,#ff2b7d24,transparent 70%),radial-gradient(50% 50% at 0 100%,#2b7fc412,transparent 70%),linear-gradient(#ffffff06 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/32px 32px}
+header{background:#151a23cc;border-bottom:1px solid #ff2b7d55}
+.box,.kpi{background:#1d2430b8;border:1px solid #ffffff12;border-radius:14px;backdrop-filter:blur(8px)}
+.kpi{padding:12px 16px;margin-bottom:10px}.box{padding:16px}.note{border-color:#ff2b7d55}
+select,button,input[type=number]{border-color:#ffffff17;border-radius:9px}
+main{gap:18px;padding:18px}
+
+/* light pink theme */
+:root{--bg:#fff3f8;--panel:#fff;--line:#f3d3e0;--ink:#3a1226;--dim:#80586b;--pink:#e0146a;--blush:#8a0d47;color-scheme:light}
+body::before{background:radial-gradient(60% 55% at 85% 0,#ff2b7d1f,transparent 70%),linear-gradient(#e0146a0a 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#e0146a0a 1px,transparent 1px) 0 0/32px 32px}
+header{background:#fff8fbd9}
+.box,.kpi{background:#ffffffd9;border-color:#f3d3e0}.note{border-color:#e0146a66}
+select,button,input[type=number]{border-color:#f0c6d8}button[aria-pressed=true]{color:#fff}
+#tip{background:#fff}svg .mk{fill:var(--ink)}svg path[stroke="#fff"]{stroke:var(--ink)}svg circle{fill:var(--ink)}
+.good{color:#13794a}.badv{color:#9a5b00}#err{color:#9a5b00;border-color:#9a5b00}
+</style></head><body>
+<header><img src="__HEAD_IMG__" alt="Luma mascot"><h1>Luma</h1>
+<select id="tpl" aria-label="Template"></select><button id="base">Base</button><button id="bull">Bull</button><button id="bear">Bear</button><button id="reset">Reset</button>
+<span class="sp" id="msg" role="status"></span><button id="csv">Export CSV</button><button id="json">Export JSON</button></header>
+<main><aside class="box" id="rail" aria-label="Assumptions"></aside>
+<section id="out"><div id="err" role="alert" hidden></div><div id="view"><div class="box wrap"><div id="legend"></div><div id="chart"></div><div id="tip" hidden></div></div>
+<div class="box"><h2 id="torTitle"></h2><div class="dim"><span style="color:#2b7fc4">■</span> input down 10% <span style="color:#ff2b7d">■</span> input up 10%</div><div id="tor"></div></div></div></section>
+<aside id="side" aria-label="Outputs and sanity check"><div id="kpis"></div><div class="box note"><header><img src="__HEAD_IMG__" alt=""><h2>Luma Note</h2></header><p id="note"></p><p id="trap"></p><p class="dim">For learning, not financial advice.</p></div></aside></main>
+<script>__APP_CODE__</script></body></html>
