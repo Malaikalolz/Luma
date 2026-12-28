@@ -87,11 +87,40 @@ Luma is built to be lightweight, performant, and easily embeddable:
 - **Math Engine:** Decoupled, unit-tested TypeScript financial utility modules (XIRR, compounding schedules, amortization, and runway matrix calculations)
 - **Styling:** Dark slate and charcoal workspace with vivid magenta accents (`#E91E63`) and subtle data grid patterns
 
----
+## 🏗️ Architecture & Data Flow
 
-## 🚀 Getting Started
+Luma uses a unidirectional, zero-latency reactive loop:
 
-### Prerequisites
-- Node.js (v18+)
-- npm / pnpm / yarn
+┌──────────────────────────────────────────────────────────────┐
+│                    URL State (Query Params)                  │
+└───────────────▲───────────────────────────────┬──────────────┘
+│ Sync                          │ Hydrate
+┌───────────────┴───────────────────────────────▼──────────────┐
+│                    Zustand Scenario Store                    │
+└───────────────▲───────────────────────────────┬──────────────┘
+│ Sliders / Presets             │ Input Parameters
+┌───────────────┴───────────────────────────────▼──────────────┐
+│                     TS Math Engine Module                    │
+│     (Amortization, Runway Matrices, Compounding Schedules)   │
+└───────────────────────────────────────────────┬──────────────┘
+│ Output Arrays & deltas
+┌───────────────────────────────────────────────▼──────────────┐
+│                        React UI Layer                        │
+│         [Chart.js Canvas]   [KPI Cards]   [Luma Notes]       │
+└──────────────────────────────────────────────────────────────┘
 
+## 🚨 The "Luma Note" Guardrails (Heuristics Engine)
+
+Luma actively audits model inputs against historical reality and statistical outliers. When inputs enter extreme thresholds, the heuristics engine fires a **Luma Note**:
+
+| Metric / Scenario | Threshold Trigger | Luma Note Warning |
+| :--- | :--- | :--- |
+| **Rent vs. Buy** | Maintenance < 0.5% | "Warning: 1% rule of thumb ignored. Deferred maintenance may skew your equity breakeven by 3-5 years." |
+| **Rent vs. Buy** | House Appreciation > 9% | "Historically abnormal: Sustained 9%+ real estate growth usually lags general market equity returns." |
+| **SaaS Runway** | Churn = 0% | "Warning: Perfect retention modeled. Default benchmarks: 1-2% monthly churn for B2B, 3-5% for SMB." |
+| **DCA Portfolio** | Equity Allocation = 100% | "High Drawdown Alert: 100% equity exposes this plan to historical peak drawdowns of up to -50%." |
+| **Debt vs. Invest** | Debt APR > Market Return | "Guaranteed Return: Paying down X% debt beats average after-tax market yields without equity volatility risk." |
+
+## 🧪 Testing & Validation
+
+All math engine modules require 100% unit test coverage against baseline financial formulas (validated against Excel/Python XIRR and NumPy financial baselines):
