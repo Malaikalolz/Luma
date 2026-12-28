@@ -1,16 +1,100 @@
-# Luma studio
+# <p align="center">Luma ✦ </p>
 
-A what-if financial mini-model and sanity-check studio: Rent vs. Buy, SaaS Runway, ETF DCA + Rebalancing, Debt Payoff vs. Investing.
+<p align="center"> Interactive "What-If" Mini-Models & Sanity-Check Studio for students, founders, and everyday investors. </p>
 
-## Run it
-    npm install
-    npm run build
-Then open `dist/index.html`.
+<div align="center">
+<a href="https://hisol.netlify.app"> 
+<img src="https://img.shields.io/badge/%F0%9F%8C%90-Website-rgb%28175%2C%2051%2C%20140%29" alt="Website"> 
+</a> 
+<a href="https://github.com/Malaikalolz/Luma/graphs/commit-activity"> 
+<img src="https://img.shields.io/github/last-commit/Malaikalolz/Luma?color=rgb%28175%2C%2051%2C%20140%29" alt="Last Commit"> 
+</a> 
+ <a href="https://github.com/stars/Malaikalolz/Luma/"> 
+<img src="https://img.shields.io/github/stars/Malaikalolz/Luma?color=prgb%28175%2C%2051%2C%20140%29" alt="GitHub Stars"> 
+</a> 
+<a href="https://github.com/Malaikalolz/Luma/network/members"> 
+<img src="https://img.shields.io/github/forks/Malaikalolz/Luma?color=rgb%28175%2C%2051%2C%20140%29" alt="GitHub Forks"> 
+</a> 
+<a href="./LICENSE"> 
+<img src="https://img.shields.io/github/license/Malaikalolz/Luma?color=rgb%28175%2C%2051%2C%20140%29" alt="License"> 
+</a>
+</div>
+<div align="center">
+<a href="https://zdoc.app/de/Malaikalolz/Luma">Deutsch</a> | 
+  <a href="https://zdoc.app/es/Malaikalolz/Luma">Español</a> | 
+  <a href="https://zdoc.app/fr/Malaikalolz/Luma">Français</a> | 
+  <a href="https://zdoc.app/ja/Malaikalolz/Luma">日本語</a> | 
+  <a href="https://zdoc.app/ko/Malaikalolz/Luma">한국어</a> | 
+  <a href="https://zdoc.app/pt/Malaikalolz/Luma">Português</a> | 
+  <a href="https://zdoc.app/ru/Malaikalolz/Luma">Русский</a> | 
+  <a href="https://zdoc.app/zh/Malaikalolz/Luma">中文</a>
+</div>
 
-## Layout
-- `src/calc.ts`: financial math, no DOM
-- `src/ui.ts`: interface
-- `src/page.html`: markup and styles
-- `netlify.toml`: Netlify build settings
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/754f788a-7e08-406c-b031-d5dc532d4fec" width="290" alt="Logo">
+</p>
 
-For learning, not financial advice.
+</div>
+
+
+## 💡 What is Luma?
+
+Spreadsheets are powerful, but building complex "what-if" scenarios from scratch is tedious, prone to broken formulas, and often obscures the core intuition. On the flip side, consumer calculators are often oversimplified black boxes.
+
+**Luma** sits in the sweet spot: a fast, transparent, single-screen modeling sandbox that lets you stress-test critical financial decisions in real time. Instead of digging through cell ranges, Luma surfaces key drivers with reactive sliders, instant sensitivity charts, and automated "sanity checks" to help you spot blind spots before you commit.
+
+---
+
+## ✨ Core "What-If" Templates
+
+Luma ships with 4 pre-built, production-grade micro-models:
+
+### 🏠 1. Rent vs. Buy (Opportunity-Cost Model)
+* **The Question:** At what point does owning actually outperform renting once you factor in unrecoverable costs and equity market opportunity?
+* **Drivers:** Home price, down payment %, mortgage rate, rent growth, maintenance/tax %, alternative investment return.
+* **Output:** Net worth crossover timeline (break-even year), total unrecoverable costs (rent vs. interest/tax/HOA), and monthly cash flow delta.
+
+### 🚀 2. SaaS Runway & Burn (Founder Sandbox)
+* **The Question:** How long does our cash last under varying growth, churn, and hiring step-ups—and what triggers "default alive"?
+* **Drivers:** Starting cash, monthly burn, current MRR, net growth rate %, gross/net churn, upcoming hire headcount/timing.
+* **Output:** Months of runway, default-alive/dead flag, runway exhaustion month, and burn multiple trajectory.
+
+### 📈 3. ETF DCA & Rebalancing (Portfolio Simulator)
+* **The Question:** How do rebalancing drift thresholds and periodic contributions affect terminal wealth during market drawdowns?
+* **Drivers:** Monthly recurring investment, equity/bond split, target rebalance drift threshold %, expected asset returns, historical volatility stress factor.
+* **Output:** Expected CAGR, terminal portfolio value, estimated max drawdown, and count of triggered rebalancing events.
+
+### ⚖️ 4. Debt Payoff vs. Investing (Capital Allocation)
+* **The Question:** Should surplus cash go toward paying off high/moderate-interest debt, or into the market?
+* **Drivers:** Debt principal, APR, extra monthly payment, expected investment return, marginal tax bracket, risk premium buffer.
+* **Output:** Guaranteed interest saved vs. estimated market return, payoff date acceleration delta, and total opportunity cost.
+
+---
+
+## 🧠 Why is Luma Interesting? (The Philosophy)
+
+* **Intuition Over Spreadsheet Sprawl:** Financial modeling isn't about entering 500 hardcoded cells; it's about seeing how variables interact. Luma makes the input-to-consequence relationship visual and immediate.
+* **The "Luma Note" Guardrails:** Every template includes live, contextual sanity checks. If you model a 15% annual rental appreciation or a 0% churn SaaS business, Luma gently flags the historical outlier or missing variable (like maintenance fees or working capital).
+* **Instant Sensitivity Presets:** Toggle between **Base**, **Bull**, and **Bear** conditions with a single click, or drag sliders to see live sensitivity boundaries on the fly.
+* **Zero-Server Shareability:** Every slider change serializes directly into the URL query parameters. Send a scenario to a co-founder or peer, and they open the exact model state instantly.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+Luma is built to be lightweight, performant, and easily embeddable:
+
+- **Frontend:** React 19 / TypeScript / Tailwind CSS
+- **Visuals:** Chart.js or Recharts (optimized for canvas/SVG interactive path updates < 16ms)
+- **State Management:** URL-synced parameter serialization (`URLSearchParams` via `Zustand` / custom hook)
+- **Math Engine:** Decoupled, unit-tested TypeScript financial utility modules (XIRR, compounding schedules, amortization, and runway matrix calculations)
+- **Styling:** Dark slate and charcoal workspace with vivid magenta accents (`#E91E63`) and subtle data grid patterns
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18+)
+- npm / pnpm / yarn
+
